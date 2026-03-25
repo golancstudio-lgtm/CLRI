@@ -1,0 +1,48 @@
+================================================================================
+BRIEF OVERVIEW (350 characters or less — no BBCode)
+================================================================================
+
+Shows how hard it is to persuade lords to defect before you try. Adds a "Defection chance" stat on Encyclopedia Hero and Clan pages for clan leaders, with a tooltip for Trust, Oath, Loyalty, and Self-interest plus rough success chances. In dialogue, defection options show the difficulty in parentheses and the same tooltip on hover.
+
+Character count: 268
+
+--------------------------------------------------------------------------------
+Alternative (shorter):
+--------------------------------------------------------------------------------
+
+Reveals defection difficulty before you ask lords to switch sides. Encyclopedia Hero/Clan pages show "Defection chance" with a tooltip (Trust, Oath, Loyalty, Self-interest and success chances). Conversation options show difficulty and the same tooltip on hover.
+
+Character count: 218
+
+================================================================================
+DETAILED DESCRIPTION (BBCode)
+================================================================================
+
+[center][size=4][b]Clan Loyalty and Recruitment Intel (CLRI)[/b][/size][/center]
+
+Reveals how likely lords are to defect before you commit. When recruiting by persuasion, the game uses four hidden factors—Trust, Oath, Loyalty, and Self-interest—but gives almost no info until you pick the option. This mod surfaces that so you can plan when to push and when to wait.
+
+[b]Features[/b]
+[list]
+[*][b]Encyclopedia intel[/b] — On Hero and Clan pages, for clan leaders who are not faction leaders, adds a "Defection chance" stat. Shows overall difficulty (Extremely easy → Extremely hard) with color-coding (green = easier, orange/red = harder). If you have not met the lord, shows "???" and the tooltip tells you to meet them first.
+[*][b]Hover tooltip[/b] — Hovering the defection stat shows Trust (relation with you), Oath (oath to current liege), Loyalty (ties to current liege), and Self-interest (your faction vs theirs). Each line shows difficulty and approximate success/crit/fail chances from your Charm and campaign persuasion difficulty.
+[*][b]Conversation options[/b] — When dialogue offers to ask a lord to defect (e.g. request enemy/neutral to change sides, suggest treason), the option text shows the overall defection chance in parentheses (e.g. "Hard"). Hovering shows the same detailed tooltip. The hint appears on hover even when the option is enabled (vanilla only shows it when disabled).
+[*][b]No gameplay changes[/b] — Uses the same logic and PersuasionModel as the game. Does not alter difficulty or outcomes; only what you see.
+[/list]
+
+[b]Requirements[/b]
+[list]
+[*][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url]
+[*]Native, SandBox, Story Mode (or Custom Battle) as per game
+[/list]
+
+[b]Compatibility[/b]
+Singleplayer only. Harmony-based; no save format changes. Compatible with mods that do not replace the defection persuasion options or encyclopedia Hero/Clan page logic.
+
+[center][b]🙏 ENDORSEMENTS & FEEDBACK 🙏[/b][/center]
+[center]Community feedback directly shapes future updates.
+If you enjoy the mod, endorsements and constructive feedback are greatly appreciated.
+If you would like to further support, you can also consider making a donation.[/center]
+[center]Know the odds.
+Recruit with intel.[/center]
+[center][b]⚔️ CREATED BY Goliath310798 ⚔️[/b][/center]

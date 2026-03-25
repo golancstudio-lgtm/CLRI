@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Module>
+  <Id value="CLRI" />
+  <Name value="Clan Loyalty and Recruitment Intel" />
+  <Version value="v1.0.0.0" />
+  <DefaultModule value="false" />
+  <ModuleCategory value="Singleplayer"/>
+  <ModuleType value="Community" />
+  <DependedModules>
+    <DependedModule Id="Bannerlord.Harmony"/>
+    <DependedModule Id="Native"/>
+    <DependedModule Id="SandBoxCore"/>
+    <DependedModule Id="Sandbox"/>
+    <DependedModule Id="StoryMode"/>
+    <DependedModule Id="CustomBattle"/>
+  </DependedModules>
+  <SubModules>
+    <SubModule>
+      <Name value="Clan Loyalty and Recruitment Intel"/>
+      <DLLName value="CLRI.dll" />
+      <SubModuleClassType value="CLRI.SubModule" />
+      <Tags />
+    </SubModule>
+  </SubModules>
+</Module>

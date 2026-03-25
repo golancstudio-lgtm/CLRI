@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+    <tags>
+        <tag language="English" />
+    </tags>
+    <strings>
+        <string id="CLRIDcTp01" text="Defection chance: {OVERALL}\nTrust: {TRUST} ({TRUST_PCT})\nOath: {OATH} ({OATH_PCT})\nLoyalty: {LOYALTY} ({LOYALTY_PCT})\nSelf-interest: {SELF} ({SELF_PCT})" />
+        <string id="CLRIExHr01" text="Extremely hard" />
+        <string id="CLRIVyHr01" text="Very hard" />
+        <string id="CLRIHrd001" text="Hard" />
+        <string id="CLRINrm001" text="Normal" />
+        <string id="CLRIEsy001" text="Easy" />
+        <string id="CLRIVyEs01" text="Very easy" />
+        <string id="CLRIExEs01" text="Extremely easy" />
+        <string id="CLRIDcLb01" text="Defection chance" />
+        <string id="CLRIYmMc01" text="You must meet clan leader first." />
+        <string id="CLRIYmMh01" text="You must meet hero first." />
+        <string id="CLRIScsS01" text="success" />
+        <string id="CLRIFail01" text="fail" />
+        <string id="CLRICriT01" text="crit" />
+    </strings>
+</base>

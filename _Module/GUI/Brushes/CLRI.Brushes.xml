@@ -1,0 +1,68 @@
+<Brushes>
+  <!--
+    CLRI RichText style extensions.
+
+    Important: RichText `<a style="...">` resolves *style names* inside the widget's current Brush.
+    If we swap the widget's Brush at runtime, we can accidentally change default font/alignment/glow for the entire text.
+
+    So instead, we extend the vanilla brushes used by:
+    - conversation option text: ConversationItem.Text
+    - basic tooltip/hint text: Tooltip.Description.Text
+
+    This keeps vanilla styling intact and only colors the tagged segments.
+  -->
+
+  <Brush Name="ConversationItem.Text" BaseBrush="ConversationItem.Text">
+    <Styles>
+      <Style Name="CLRI.Defection.ExtremelyEasy" FontColor="#00FF00FF" />
+      <Style Name="CLRI.Defection.VeryEasy" FontColor="#66FF00FF" />
+      <Style Name="CLRI.Defection.Easy" FontColor="#AAFF00FF" />
+      <Style Name="CLRI.Defection.Normal" FontColor="#CCCCCCFF" />
+      <Style Name="CLRI.Defection.Hard" FontColor="#FFAA00FF" />
+      <Style Name="CLRI.Defection.VeryHard" FontColor="#FF6600FF" />
+      <Style Name="CLRI.Defection.ExtremelyHard" FontColor="#FF0000FF" />
+    </Styles>
+  </Brush>
+
+  <Brush Name="Tooltip.Description.Text" BaseBrush="Tooltip.Description.Text">
+    <Styles>
+      <Style Name="CLRI.Defection.ExtremelyEasy" FontColor="#00FF00FF" />
+      <Style Name="CLRI.Defection.VeryEasy" FontColor="#66FF00FF" />
+      <Style Name="CLRI.Defection.Easy" FontColor="#AAFF00FF" />
+      <Style Name="CLRI.Defection.Normal" FontColor="#CCCCCCFF" />
+      <Style Name="CLRI.Defection.Hard" FontColor="#FFAA00FF" />
+      <Style Name="CLRI.Defection.VeryHard" FontColor="#FF6600FF" />
+      <Style Name="CLRI.Defection.ExtremelyHard" FontColor="#FF0000FF" />
+    </Styles>
+  </Brush>
+
+  <!-- Encyclopedia pages (Clan/Hero stats) -->
+  <Brush Name="Encyclopedia.Stat.ValueText" BaseBrush="Encyclopedia.Stat.ValueText">
+    <Styles>
+      <Style Name="CLRI.Defection.ExtremelyEasy" FontColor="#00FF00FF" />
+      <Style Name="CLRI.Defection.VeryEasy" FontColor="#66FF00FF" />
+      <Style Name="CLRI.Defection.Easy" FontColor="#AAFF00FF" />
+      <Style Name="CLRI.Defection.Normal" FontColor="#CCCCCCFF" />
+      <Style Name="CLRI.Defection.Hard" FontColor="#FFAA00FF" />
+      <Style Name="CLRI.Defection.VeryHard" FontColor="#FF6600FF" />
+      <Style Name="CLRI.Defection.ExtremelyHard" FontColor="#FF0000FF" />
+    </Styles>
+  </Brush>
+
+  <!--
+    Some UI resources load after mods and may overwrite Encyclopedia.Stat.ValueText.
+    This dedicated brush is used by runtime widget patching to guarantee CLRI inline styles exist.
+  -->
+  <Brush Name="CLRI.Encyclopedia.Stat.ValueText" BaseBrush="Encyclopedia.Stat.ValueText">
+    <Styles>
+      <Style Name="CLRI.Defection.ExtremelyEasy" FontColor="#00FF00FF" />
+      <Style Name="CLRI.Defection.VeryEasy" FontColor="#66FF00FF" />
+      <Style Name="CLRI.Defection.Easy" FontColor="#AAFF00FF" />
+      <Style Name="CLRI.Defection.Normal" FontColor="#CCCCCCFF" />
+      <Style Name="CLRI.Defection.Hard" FontColor="#FFAA00FF" />
+      <Style Name="CLRI.Defection.VeryHard" FontColor="#FF6600FF" />
+      <Style Name="CLRI.Defection.ExtremelyHard" FontColor="#FF0000FF" />
+    </Styles>
+  </Brush>
+</Brushes>
+
