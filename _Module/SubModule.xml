@@ -2,17 +2,18 @@
 <Module>
   <Id value="CLRI" />
   <Name value="Clan Loyalty and Recruitment Intel" />
-  <Version value="v1.0.0.0" />
+  <Version value="v$version$" />
   <DefaultModule value="false" />
   <ModuleCategory value="Singleplayer"/>
   <ModuleType value="Community" />
   <DependedModules>
-    <DependedModule Id="Bannerlord.Harmony"/>
-    <DependedModule Id="Native"/>
-    <DependedModule Id="SandBoxCore"/>
-    <DependedModule Id="Sandbox"/>
-    <DependedModule Id="StoryMode"/>
-    <DependedModule Id="CustomBattle"/>
+    <DependedModule Id="Bannerlord.Harmony" DependentVersion="v$harmonyversion$" />
+    <DependedModule Id="Bannerlord.UIExtenderEx" DependentVersion="v$uiextenderexversion$" />
+    <DependedModule Id="Native" DependentVersion="$gameversion$" />
+    <DependedModule Id="SandBoxCore" DependentVersion="$gameversion$" />
+    <DependedModule Id="Sandbox" DependentVersion="$gameversion$" />
+    <DependedModule Id="StoryMode" DependentVersion="$gameversion$" />
+    <DependedModule Id="CustomBattle" DependentVersion="$gameversion$" />
   </DependedModules>
   <SubModules>
     <SubModule>

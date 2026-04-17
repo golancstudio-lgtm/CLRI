@@ -1,6 +1,5 @@
 using CLRI.Helpers;
 using HarmonyLib;
-using System;
 using System.Linq;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
@@ -12,6 +11,7 @@ using TaleWorlds.MountAndBlade.GauntletUI.Widgets;
 
 namespace CLRI.Patches.Encyclopedia
 {
+#pragma warning disable BHA0001 // Harmony analyzer: class-level [HarmonyPatch(typeof(Widget))] + string method names — intentional for runtime patch binding
     /// <summary>
     /// Encyclopedia Clan page uses a stats grid item template without HintWidget and its brush can be overwritten
     /// by later-loaded resources. We handle both:
@@ -27,7 +27,7 @@ namespace CLRI.Patches.Encyclopedia
         private const string DefectionDefinitionSubstring = "Defection chance";
 
         internal static Hero? LastEncyclopediaClanLeader { get; set; }
-        internal static Type? LastUpdator {  get; set; }
+        internal static string LastUnknownHintText { get; set; } = string.Empty;
 
         [HarmonyPostfix]
         [HarmonyPatch("OnLateUpdate")]
@@ -66,7 +66,9 @@ namespace CLRI.Patches.Encyclopedia
             if (hero == null)
                 return;
 
-            var tooltip = hero.HasMet ? DefectionPersuasionStrengthCalculator.GetDefectionChanceTooltip(hero) : new TextObject(LastUpdator == typeof(EncyclopediaClanPageVMPatch) ? "{=CLRIYmMc01}You must meet clan leader first." : LastUpdator == typeof(EncyclopediaHeroPageVMPatch) ? "{=CLRIYmMh01}You must meet hero first." : "");
+            var tooltip = hero.HasMet
+                ? DefectionPersuasionStrengthCalculator.GetDefectionChanceTooltip(hero)
+                : new TextObject(LastUnknownHintText);
             if (tooltip == null)
                 return;
 
@@ -103,7 +105,13 @@ namespace CLRI.Patches.Encyclopedia
 
             var definitionWidget = parent.GetChild(0) as AutoHideRichTextWidget;
             var defText = definitionWidget?.Text;
-            return !string.IsNullOrEmpty(defText) && defText.Contains(new TextObject(DefectionDefinitionSubstring).ToString());
+            if (string.IsNullOrEmpty(defText))
+                return false;
+            var defTextValue = defText!;
+
+            var defectionDefinition = new TextObject(DefectionDefinitionSubstring).ToString();
+            return !string.IsNullOrEmpty(defectionDefinition) && defTextValue.Contains(defectionDefinition);
         }
     }
+#pragma warning restore BHA0001
 }

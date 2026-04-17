@@ -18,5 +18,7 @@
         <string id="CLRIScsS01" text="success" />
         <string id="CLRIFail01" text="fail" />
         <string id="CLRICriT01" text="crit" />
+        <string id="CLRINqrW8e" text="Defection" />
+        <string id="CLRIcCPsIZ" text="Not Relevant" />
     </strings>
 </base>

@@ -37,8 +37,9 @@ namespace CLRI.Helpers
         /// <summary>
         /// Builds a tooltip text describing the defection persuasion chances for the given lord (e.g. OneToOneConversationHero).
         /// Uses Trust, Oath, Loyalty and Self-interest strengths from this calculator. Returns null if lord or context is invalid.
+        /// When <paramref name="formatWithRichText"/> is false, strength labels are plain text (no Gauntlet RichText tags).
         /// </summary>
-        public static TextObject? GetDefectionChanceTooltip(Hero lord)
+        public static TextObject? GetDefectionChanceTooltip(Hero lord, bool formatWithRichText = true)
         {
             if (lord?.Clan == null || Hero.MainHero?.Clan == null)
                 return null;
@@ -114,12 +115,14 @@ namespace CLRI.Helpers
 
             var overallStrength = GetOverallStrength(trustStrength, oathStrength, loyaltyStrength, selfInterestStrength);
 
-            // Use RichText markup; tooltip and option text are rendered via RichTextWidget, and styles are provided via CLRI.Brushes.xml.
-            string overallStr = FormatStrengthWithRichText(overallStrength);
-            string trustStr = FormatStrengthWithRichText(trustStrength);
-            string oathStr = FormatStrengthWithRichText(oathStrength);
-            string loyaltyStr = FormatStrengthWithRichText(loyaltyStrength);
-            string selfStr = FormatStrengthWithRichText(selfInterestStrength);
+            string Fmt(PersuasionArgumentStrength s) =>
+                formatWithRichText ? FormatStrengthWithRichText(s) : FormatStrength(s);
+
+            string overallStr = Fmt(overallStrength);
+            string trustStr = Fmt(trustStrength);
+            string oathStr = Fmt(oathStrength);
+            string loyaltyStr = Fmt(loyaltyStrength);
+            string selfStr = Fmt(selfInterestStrength);
 
             // Persuasion model chances (success %) for each task using representative Charm+Honor option.
             string trustPct = FormatChanceFromModel(trustStrength);
@@ -144,13 +147,23 @@ namespace CLRI.Helpers
         }
 
         /// <summary>
-        /// Returns a TextObject for the overall defection chance line only (e.g. "Defection chance: Hard").
+        /// Returns a TextObject for the overall defection chance line only (e.g. "Hard").
         /// Use when joining with the original player line text. Returns null if context is invalid.
+        /// When <paramref name="formatWithRichText"/> is false, the label is plain text (no RichText tags).
         /// </summary>
-        public static TextObject? GetOverallDefectionChanceText(Hero lord)
+        public static TextObject? GetOverallDefectionChanceText(Hero lord, bool formatWithRichText = true)
         {
-            if (lord?.Clan == null || Hero.MainHero?.Clan == null)
+            if (!TryGetOverallDefectionStrength(lord, out var overallStrength))
                 return null;
+            string overallStr = formatWithRichText ? FormatStrengthWithRichText(overallStrength) : FormatStrength(overallStrength);
+            return new TextObject("{OVERALL}", new Dictionary<string, object> { ["OVERALL"] = overallStr });
+        }
+
+        public static bool TryGetOverallDefectionStrength(Hero lord, out PersuasionArgumentStrength overallStrength)
+        {
+            overallStrength = PersuasionArgumentStrength.Normal;
+            if (lord?.Clan == null || Hero.MainHero?.Clan == null)
+                return false;
 
             var player = Hero.MainHero;
             var lordClan = lord.Clan;
@@ -159,12 +172,12 @@ namespace CLRI.Helpers
             var playerKingdom = playerClan.Kingdom;
 
             if (lordKingdom == null || playerKingdom == null || lordKingdom == playerKingdom)
-                return null;
+                return false;
 
             var currentLiege = lordKingdom.Leader;
             var newLiege = playerKingdom.Leader ?? player;
             if (currentLiege == null)
-                return null;
+                return false;
 
             (bool hasPoliticsAbuseOfPowerLog, bool hasPoliticsShowedWeaknessLog, bool hasPoliticsSlightedClanLog) = GetPoliticsLogFlags(lord, currentLiege);
 
@@ -204,9 +217,8 @@ namespace CLRI.Helpers
             var selfInterestStrength = GetSelfInterestStrength(
                 newLiegeClanRenown, newLiegeIsPlayer, newLiegeFactionSettlementCount, currentLiegeFactionSettlementCount);
 
-            var overallStrength = GetOverallStrength(trustStrength, oathStrength, loyaltyStrength, selfInterestStrength);
-            string overallStr = FormatStrengthWithRichText(overallStrength);
-            return new TextObject("{OVERALL}", new Dictionary<string, object> { ["OVERALL"] = overallStr });
+            overallStrength = GetOverallStrength(trustStrength, oathStrength, loyaltyStrength, selfInterestStrength);
+            return true;
         }
 
         /// <summary>
@@ -239,7 +251,7 @@ namespace CLRI.Helpers
 
             foreach (LogEntry log in logHistory.GameActionLogs)
             {
-                if (log == null || !((bool)Traverse.Create(log).Method("IsValid").GetValue()))
+                if (log == null || !log.IsValid())
                     continue;
                 if (!hasAbuseOfPower && log.GetValueAsPoliticsAbuseOfPower(lord, currentLiege) > 0)
                     hasAbuseOfPower = true;
@@ -358,7 +370,7 @@ namespace CLRI.Helpers
                 TraitEffect.Positive,
                 strength,
                 givesCriticalSuccess: false,
-                new TextObject(),
+                TextObject.GetEmpty(),
                 null,
                 false,
                 false,
